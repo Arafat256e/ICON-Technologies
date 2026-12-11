@@ -6,3 +6,6 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
 /school-portal/*
   Cache-Control: no-store
+
+/schools/*
+  Cache-Control: no-store
