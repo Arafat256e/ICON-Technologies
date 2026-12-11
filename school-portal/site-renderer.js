@@ -1,0 +1,17 @@
+// Safe structured site rendering. No arbitrary HTML or script execution.
+export const make=(tag,text,attrs={})=>{const e=document.createElement(tag);if(text!==undefined&&text!==null)e.textContent=String(text);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e;};
+const host='https://dktrogxdqqhutsfivpag.supabase.co/storage/v1/object/public/icon2-public-media/';
+export function mediaUrl(value,school){if(typeof value!=='string'||!school)return null;const prefix=host+school+'/';if(!value.startsWith(prefix))return null;const tail=value.slice(prefix.length);return /^[a-zA-Z0-9._-]+$/.test(tail)?value:null;}
+export function defaultDesign(site){return {theme:'modern',color:'#10367D',blocks:[{type:'hero',title:site.title||'Welcome to our school',body:'Learning today. Leading tomorrow.'},{type:'text',title:'About our school',body:site.about||''},{type:'features',title:'Academics',body:site.academics||''},{type:'admissions',title:'Admissions',body:site.admissions||''},{type:'contact',title:'Contact us',body:site.contact||''}]};}
+export const themes=['modern','classic','minimal'];
+export const blockTypes={hero:'Hero banner',text:'Text section',features:'Feature cards',admissions:'Admissions',contact:'Contact',faq:'FAQ',gallery:'Photo / gallery'};
+export function renderSite(target,site,{preview=false,actions={}}={}){
+ const d=site.design?.blocks?site.design:defaultDesign(site);const theme=themes.includes(d.theme)?d.theme:'modern',color=/^#[0-9a-f]{6}$/i.test(d.color)?d.color:'#10367D';
+ const wrapper=make('article',null,{class:'site-page theme-'+theme});wrapper.style.setProperty('--site-primary',color);
+ const nav=make('div',null,{class:'site-nav'});nav.append(make('strong',site.title||'Our school'));const links=make('div',null,{class:'site-navlinks'});
+ (d.blocks||[]).forEach((b,i)=>{if(b.type==='hero')return;const a=make('a',b.title||blockTypes[b.type]||'Section',{href:'#section-'+i});if(preview)a.addEventListener('click',e=>{e.preventDefault();wrapper.querySelector('#section-'+i)?.scrollIntoView({block:'nearest'});});links.append(a);});nav.append(links);wrapper.append(nav);
+ (d.blocks||[]).forEach((b,i)=>{if(!Object.hasOwn(blockTypes,b.type))return;const sec=make('section',null,{id:'section-'+i,class:'site-block block-'+b.type});if(b.type==='hero')sec.append(make('span','WELCOME TO OUR SCHOOL',{class:'site-kicker'}));sec.append(make(b.type==='hero'?'h1':'h2',b.title||blockTypes[b.type]));const image=mediaUrl(b.image,site.school_id);if(image){const img=make('img',null,{src:image,alt:b.alt||'',loading:'lazy'});sec.append(img);}
+ if(b.type==='features'||b.type==='faq'){const tiles=make('div',null,{class:'site-tiles'});for(const line of String(b.body||'').split('\n').filter(Boolean)){const [title,...rest]=line.split('|');const tile=make('div',null,{class:'site-tile'});tile.append(make('strong',title.trim()),make('p',rest.join('|').trim()));tiles.append(tile);}sec.append(tiles);}else sec.append(make('p',b.body||''));
+ if(b.type==='admissions'||b.type==='contact'){const kind=b.type==='admissions'?'admission':'contact';if(actions[kind]){const btn=make('button',kind==='admission'?'Apply for admission':'Send an enquiry',{type:'button',class:'site-cta'});btn.addEventListener('click',actions[kind]);sec.append(btn);}}
+ wrapper.append(sec);});wrapper.append(make('div','Powered by ICON School Management',{class:'site-footer'}));target.replaceChildren(wrapper);
+}
