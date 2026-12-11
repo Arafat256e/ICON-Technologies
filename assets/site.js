@@ -13,6 +13,6 @@ if(form){const status=document.querySelector('#form-status');const makeDraft=()=
  if(!target&&['localhost','127.0.0.1','[::1]'].includes(location.hostname))target='school-portal/index.html';
  if(!target)return;
  document.querySelectorAll('[data-portal-link]').forEach(a=>a.href=target);
- const notice=document.querySelector('#portal-notice');if(notice)notice.textContent=configured==='school-portal/index.html'?'Development preview only. Do not use real school records or personal credentials on GitHub Pages.':'Continue to the separate ICON school portal to sign in.';
+ const notice=document.querySelector('#portal-notice');if(notice){if(configured==='school-portal/index.html'&&location.protocol==='https:'&&location.hostname==='icon-technologies.pages.dev')notice.remove();else notice.textContent=configured==='school-portal/index.html'?'Development preview only. Do not use real school records or personal credentials on GitHub Pages.':'Continue to the separate ICON school portal to sign in.';}
  const open=document.querySelector('#portal-open');if(open)open.hidden=false;
 })();
