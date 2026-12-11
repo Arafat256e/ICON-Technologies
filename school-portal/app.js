@@ -1,5 +1,5 @@
 import { roles, modules, nav, future, groups } from './modules.js?v=professional1';
-import {openProfessional,qrNode,workspaceIcons} from './professional.js?v=security1';
+import {openProfessional,qrNode,workspaceIcons} from './professional.js?v=documents1';
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './config.js';
 const root=document.querySelector('#root');
 {const warning=document.querySelector('#preview-warning');if(warning){if(location.protocol==='https:' && location.hostname==='icon-technologies.pages.dev')warning.remove();else warning.hidden=false;}}
