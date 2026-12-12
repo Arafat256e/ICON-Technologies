@@ -3,6 +3,24 @@
   const root = document.getElementById('root');
   const loading = document.getElementById('portal-loading');
   if (!root || !loading) return;
+  const official = 'https://icon-technologies.pages.dev';
+  const host = location.hostname.toLowerCase();
+  // GitHub Pages is not the commercial login host. Do not initialize authentication there.
+  if (host === 'github.io' || host.endsWith('.github.io') || host === 'github.com' || host.endsWith('.github.com')) {
+    const heading = document.createElement('h1'); heading.textContent = 'Open the official iCON portal';
+    const link = document.createElement('a'); link.href = official + '/school-portal/'; link.textContent = 'Continue to iCON';
+    loading.replaceChildren(heading, link);
+    return;
+  }
+  const allowedHosts = ['icon-technologies.pages.dev', ...(Array.isArray(window.ICON_BRAND?.productionHosts) ? window.ICON_BRAND.productionHosts : [])];
+  const production = location.protocol === 'https:' && allowedHosts.includes(host);
+  if (!production) {
+    const notice = document.createElement('aside'); notice.id = 'nonproduction-notice';
+    notice.textContent = 'Test environment — use test accounts and fictional school records only.';
+    notice.style.cssText = 'padding:10px 16px;background:#fff4d8;color:#573900;text-align:center;font:14px system-ui';
+    root.before(notice);
+  }
+
   const show = (text) => {
     if (!loading.isConnected) return;
     const heading = document.createElement('h1'); heading.textContent = 'Unable to open iCON';
