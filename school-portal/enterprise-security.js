@@ -1,0 +1,26 @@
+export async function openEnterpriseSecurity({db,state,el,p,panel,button,go,target,check,fail,downloadFile}) {
+ if(!(state.platform&&state.role==='super_admin'))return;
+ const box=el('div',{class:'enterprise-wrap'});target.replaceChildren(box);
+ const cards=el('div',{class:'enterprise-grid'}),backup=panel(),audit=panel(),notes=panel();
+ const metric=(name,value,detail)=>el('article',{class:'enterprise-metric'},el('small',{},name),el('strong',{},String(value)),p(detail));
+ const header=el('div',{class:'enterprise-head'},el('div',{},el('h2',{},'Platform security center'),p('Live database checks, recorded backup runs and application audit events.')),button('Refresh checks',()=>load(),'secondary'));
+ box.append(header,cards,backup,audit,notes);
+ const stamp=v=>v?new Date(v).toLocaleString('en-UG',{timeZone:'Africa/Kampala'}):'Not recorded';
+ const table=(headers,rows)=>el('div',{class:'tablewrap'},el('table',{},el('thead',{},el('tr',{},headers.map(x=>el('th',{},x)))),el('tbody',{},rows.map(r=>el('tr',{},r.map(x=>el('td',{},String(x??'—'))))))));
+ let loading=false;
+ async function load(){if(loading)return;loading=true;cards.replaceChildren(p('Checking database and authentication…'));backup.replaceChildren(p('Loading backup records…'));audit.replaceChildren(p('Loading audit records…'));
+ try{
+ const start=performance.now();const r=await db.rpc('icon_security_health');const ms=Math.round(performance.now()-start);const h=check(r);
+ const session=await db.auth.getUser();const authOk=!!session.data?.user&&!session.error;
+ const br=check(await db.from('security_backup_runs').select('created_at,database_ok,storage_ok,email_status,storage_objects,archive_bytes').order('created_at',{ascending:false}).limit(30))||[];
+ const last=br[0],success=br.find(x=>x.database_ok&&x.storage_ok);const fresh=success&&Date.now()-new Date(success.created_at).getTime()<36*3600000;
+ cards.replaceChildren(metric('Database','Reachable',ms+' ms RPC response • '+stamp(h.checked_at)),metric('Authentication',authOk?'Verified':'Check failed','Current signed-in user only'),metric('Row-level security',h.rls_tables+' / '+h.public_tables,'Public tables with RLS enabled; not a policy audit'),metric('Schools',h.active_schools+' / '+h.schools,'Active / total'),metric('Suspended memberships',h.suspended_memberships,'Recorded school memberships'),metric('Activity • 24 hours',h.audit_24h,'Application audit events'),metric('Published websites',h.published_sites,'Public school sites'),metric('Complete backup',!success?'Not recorded':fresh?'Recent':'Overdue',success?stamp(success.created_at):'Install private backup toolkit'));
+ backup.replaceChildren(el('h3',{},'Encrypted backup history'),p('Only the private backup runner writes these records. A reported success is not a verified disaster-recovery restore.'),p(last?'Latest run: '+stamp(last.created_at)+' • '+(last.database_ok&&last.storage_ok?'Both archives saved':'Incomplete or failed'):'No backup run recorded yet.'),br.length?table(['Run (EAT)','Database','Storage','Objects','Encrypted bytes','Email'],br.map(x=>[stamp(x.created_at),x.database_ok?'Saved':'Failed',x.storage_ok?'Saved':'Failed',x.storage_objects,Number(x.archive_bytes).toLocaleString(),x.email_status])):p('Backups and email alerts require local installation.'),button('School data export & verification',()=>go('backup_tools'),'secondary'));
+ const logs=check(await db.from('audit_logs').select('created_at,school_id,actor_id,action,table_name,record_id').order('created_at',{ascending:false}).limit(100))||[];
+ const query=el('input',{type:'search',placeholder:'Filter table, action, school or actor ID'}),out=el('div');const name=id=>state.schools.find(s=>s.id===id)?.name||id||'Platform';
+ const draw=()=>{const q=query.value.toLowerCase();const rows=logs.filter(x=>[name(x.school_id),x.actor_id,x.action,x.table_name,x.record_id].join(' ').toLowerCase().includes(q));out.replaceChildren(rows.length?table(['Time (EAT)','School','Action','Table','Actor ID','Record ID'],rows.map(x=>[stamp(x.created_at),name(x.school_id),x.action,x.table_name,x.actor_id||'System',x.record_id])):p('No matching audit events.'));};query.addEventListener('input',draw);draw();
+ audit.replaceChildren(el('h3',{},'Recent application activity'),p('Latest 100 database audit events. This is not a full authentication or intrusion log.'),query,out,button('Open audit register',()=>go('audit_logs'),'secondary'));
+ }catch(e){cards.replaceChildren(p('Security checks unavailable. '+(e.message||'Request failed.')));backup.replaceChildren(p('Backup status unavailable.'));audit.replaceChildren(p('Audit status unavailable.'));}finally{loading=false;}}
+ notes.replaceChildren(el('h3',{},'Operational controls'),p('Use the private scheduled backup toolkit to back up PostgreSQL and Storage, and optionally send an email status report to a designated operator. No backup passwords or SMTP secrets belong in the browser.'),p('Recovery is deliberately manual into an isolated test project. Never restore over the live school database without an approved recovery plan.'),el('a',{href:'https://supabase.com/dashboard/project/dktrogxdqqhutsfivpag',target:'_blank',rel:'noopener noreferrer'},'Open Supabase project for security advisors and service logs ↗'),p('Health is checked on demand. It is not a continuous uptime monitor.'));
+ await load();
+}

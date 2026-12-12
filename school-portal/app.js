@@ -1,8 +1,8 @@
-import {openBroadcast} from './platform-broadcast.js?v=1';
-import {openEnterpriseSecurity} from './enterprise-security.js?v=1';
-import { roles, modules, nav, future, groups } from './modules.js?v=brand1';
-import {openProfessional,qrNode,workspaceIcons} from './professional.js?v=brand1';
-import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './config.js';
+import {openBroadcast} from './platform-broadcast.js?v=portalfix2';
+import {openEnterpriseSecurity} from './enterprise-security.js?v=portalfix2';
+import { roles, modules, nav, future, groups } from './modules.js?v=portalfix2';
+import {openProfessional,qrNode,workspaceIcons} from './professional.js?v=portalfix2';
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './config.js?v=portalfix2';
 const root=document.querySelector('#root');
 {const warning=document.querySelector('#preview-warning');if(warning){if(location.protocol==='https:' && (window.ICON_BRAND?.productionHosts||[]).includes(location.hostname))warning.remove();else warning.hidden=false;}}
 const el=(tag,attrs={},...children)=>{const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(k==='class')n.className=v;else if(k==='on')for(const [event,fn] of Object.entries(v))n.addEventListener(event,fn);else if(k==='disabled'||k==='required'||k==='checked')n[k]=!!v;else if(v!=null)n.setAttribute(k,String(v));}for(const c of children.flat(Infinity)){if(c!=null)n.append(c instanceof Node?c:document.createTextNode(String(c)));}return n;};
@@ -143,7 +143,7 @@ async function records(target,m,search,v){
  }catch(e){if(v===version){results.replaceChildren(p('Unable to load records.'));fail(e);}}
 }
 function security(target){target.append(panel(el('h2',{},'Account security'),p('Signed in as '+(state.user.email||'your account')),p('Authentication: email and password.'),p('Your school access and permissions are enforced by the database.'),p('Use a strong, unique password. Sign out when using a shared computer.'),button('Sign out',async()=>{try{check(await db.auth.signOut());state.user=null;state.platform=false;state.members=[];state.schools=[];renderLogin();}catch(e){fail(e);}})));}
-async function start(){
+export async function start(){
  const hash=new URLSearchParams(location.hash.slice(1)),query=new URLSearchParams(location.search),callbackType=hash.get('type'),isCallback=['invite','recovery'].includes(callbackType),callbackError=hash.has('error')||hash.has('error_code')||query.has('error')||query.has('error_code');
  if(!window.supabase?.createClient){root.replaceChildren(el('main',{class:'login'},panel(el('h1',{},'Connection unavailable'),p('The Supabase JavaScript library could not load. Check your internet connection and reload.'),button('Reload',()=>location.reload()))));return;}
  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:isCallback}});
@@ -183,4 +183,3 @@ show(p('This operation is not available in this release.'));}
 
 function readiness(target){const rows=[['Core school administration','Connected'],['Academic records and published reports','Connected'],['Timed multiple-choice assessments','Connected; browser test required'],['Manual fees and automatic journal entries','Connected; review accounting'],['Library, HR, inventory, boarding and transport','Connected; expanded registers'],['Visual school website studio','Connected; structured blocks'],['Public admissions and contact forms','Turnstile configuration required'],['Excel imports and QR printouts','Connected'],['Subscription plans and feature restrictions','Opt-in enforcement'],['iCON AI','Cloudflare adapter deployed; school opt-in and token required'],['WhatsApp, SMS and email','External providers not activated'],['Full recovery and production readiness','External backup and restoration testing required'],['Advanced workflows and security audit','Further development and testing required']];target.append(panel(el('h2',{},'Implementation and readiness'),p('This release is not yet production-certified. Connected features must still be validated with representative school accounts.'),rows.map(([name,status])=>el('div',{class:'metric-line'},el('strong',{},name),el('span',{class:'pill'},status)))));}
 
-start();
