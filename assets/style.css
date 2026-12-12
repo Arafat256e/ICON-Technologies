@@ -4,3 +4,5 @@
 .portal-nav{font-weight:750;color:#10367d!important;white-space:nowrap}.portal-nav:hover{text-decoration:underline} [hidden]{display:none!important}
 
 @font-face{font-family:"Design Perfect";src:local("Design Perfect");font-display:swap}body{font-family:"Design Perfect",Inter,"Segoe UI",Arial,sans-serif}.brand{gap:7px;flex-direction:column;align-items:flex-start;letter-spacing:.14em}.icon-brand-logo{display:block;width:126px;height:auto;border-radius:5px;background:#fff}.icon-company-label{font-size:9px;line-height:1;letter-spacing:.18em;font-weight:700}.footer .icon-brand-logo,footer .icon-brand-logo{background:white;padding:5px}.contactitem a{display:block;overflow-wrap:anywhere}
+
+.header .icon-brand-logo,.footer .icon-brand-logo{width:150px;height:auto;max-height:64px;object-fit:contain;padding:0;border-radius:0}.apply-status{margin-top:12px}.apply-check{display:flex;align-items:flex-start;gap:9px}.apply-check input{width:auto;flex:none;margin-top:6px}
