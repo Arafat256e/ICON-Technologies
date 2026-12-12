@@ -12,7 +12,7 @@
     loading.replaceChildren(heading, message, retry, back);
   };
   const watchdog = setTimeout(() => show('The connection is taking longer than expected. Check your internet connection and try again.'), 15000);
-  import('./app.js?v=portalfix2').then(async (module) => {
+  import('./app.js?v=onboarding1').then(async (module) => {
     if (typeof module.start !== 'function') throw new Error('Portal startup entry point missing');
     await module.start();
   }).catch((error) => {
