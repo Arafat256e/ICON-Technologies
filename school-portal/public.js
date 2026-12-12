@@ -1,5 +1,5 @@
 import {SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY} from './config.js';
-import {renderSite,make} from './site-renderer.js?v=pro1';
+import {renderSite,make} from './site-renderer.js?v=brand1';
 const root=document.querySelector('#site');
 let db,slug,site,formConfig;
 const service=async body=>{const r=await db.functions.invoke('icon2-services',{body});if(r.error)throw Error('Service unavailable. Please contact the school directly.');return r.data;};

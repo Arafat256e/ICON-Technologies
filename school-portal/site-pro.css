@@ -7,3 +7,5 @@ body:has(main#site) {background:#f2f5f8} main#site{max-width:none;padding:0} .pr
 .pro-site:not(.is-preview).layout-wide .block-hero{min-height:calc(100svh - 88px)}
 @container(max-width:650px){.pro-site:not(.is-preview).layout-wide .block-hero{min-height:70svh}}
 .studio-box input[type=checkbox],.studio-editor input[type=checkbox]{width:18px;min-height:18px;accent-color:#10367d}
+
+.site-platform-logo{width:105px;height:auto;background:#fff;padding:5px;border-radius:5px;object-fit:contain}
