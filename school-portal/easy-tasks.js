@@ -1,3 +1,4 @@
+import {premiumIcon,taskIcon} from '../assets/premium-icons.js?v=premium1';
 // Task descriptions and links are presentation only; app.go still checks each permission.
 const tools={
  schools:['Register or view schools','Register a new institution using its official name. iCON generates its school code. Then complete the school setup guide.','register institution create school'],
@@ -35,11 +36,11 @@ const tools={
 export const friendlyTitle=(key,fallback)=>tools[key]?.[0]||fallback;
 export const taskHint=key=>tools[key]?.[1]||'';
 export const searchText=(key,group,title)=>[group,title,...(tools[key]||[]),key.replaceAll('_',' ')].join(' ').toLowerCase();
-const byRole={super_admin:['schools','account_controls','website_studio','subscriptions'],school_admin:['students','teachers','enrollments','fee_structures','website_studio','announcements'],head_teacher:['attendance','teacher_assignments','exams','results','report_cards'],teacher:['attendance','assignments','results','lesson_plans'],accountant:['fee_structures','bill_term','payments','fee_balances'],parent:['report_cards','fee_balances','attendance','announcements'],student:['assignments','report_cards','take_assessment','attendance'],librarian:['books','book_loans']};
+const byRole={super_admin:['schools','account_controls','students','classes','website_studio','subscriptions'],school_admin:['students','teachers','classes','subjects','enrollments','fee_structures','website_studio','announcements','report_cards'],head_teacher:['attendance','teacher_assignments','exams','results','report_cards'],teacher:['attendance','assignments','results','lesson_plans'],accountant:['fee_structures','bill_term','payments','fee_balances'],parent:['report_cards','fee_balances','attendance','announcements'],student:['assignments','report_cards','take_assessment','attendance'],librarian:['books','book_loans']};
 export function taskCards({state,visible,modules,el,p,panel,button,go,setupAllowed}){
  const cards=(byRole[state.role]||[]).filter(k=>visible.includes(k)&&modules[k]);
  const setup=setupAllowed?el('div',{class:'easy-start'},el('div',{},el('strong',{},'Setting up a school?'),p('Follow one guided journey from profile to classes, fees and website.')),button('Continue school setup',()=>go('school_onboarding'))):null;
  const app=state.role==='super_admin'&&setupAllowed?el('div',{class:'easy-start'},el('div',{},el('strong',{},'New school application?'),p('Review applications, approve the correct school and send administrator invitations.')),button('Review applications',()=>go('customer_center'),'secondary')):null;
  if(!setup&&!cards.length)return el('div');
- return panel(el('div',{class:'easy-heading'},el('div',{},el('h2',{},'What would you like to do?'),p('Choose a task instead of searching through departments.','muted')),button('All tools',()=>go('catalogue'),'secondary')),setup,app,el('div',{class:'easy-task-grid'},cards.map(k=>el('button',{type:'button',class:'easy-task',on:{click:()=>go(k)}},el('strong',{},friendlyTitle(k,modules[k].title)),el('small',{},taskHint(k)||'Open '+modules[k].title.toLowerCase()),el('span',{'aria-hidden':'true'},'Open →')))));
+ return panel(el('div',{class:'easy-heading'},el('div',{},el('h2',{},'What would you like to do?'),p('Choose a task instead of searching through departments.','muted')),button('All tools',()=>go('catalogue'),'secondary')),setup,app,el('div',{class:'easy-task-grid'},cards.map(k=>el('button',{type:'button',class:'easy-task',on:{click:()=>go(k)}},el('span',{class:'premium-tile'},premiumIcon(taskIcon(k))),el('strong',{},friendlyTitle(k,modules[k].title)),el('small',{},taskHint(k)||'Open '+modules[k].title.toLowerCase()),el('span',{'aria-hidden':'true'},'Open →')))));
 }

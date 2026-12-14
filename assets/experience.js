@@ -1,11 +1,12 @@
-(() => {
- 'use strict';
- const bar=document.getElementById('icon-site-load');
- let timer;const finish=()=>{clearTimeout(timer);if(bar){bar.classList.add('is-done');setTimeout(()=>{bar.hidden=true;},250);}};
- if(document.readyState==='complete')finish();else {window.addEventListener('load',finish,{once:true});timer=setTimeout(finish,3500);}
- window.addEventListener('pageshow',finish);
- if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- document.querySelectorAll('.herocopy,.pageintro .wrap').forEach(x=>x.classList.add('icon-enter'));
- document.querySelectorAll('.heroart').forEach(x=>x.classList.add('icon-hero-art'));
- if('IntersectionObserver' in window){const observer=new IntersectionObserver(items=>items.forEach(item=>{if(item.isIntersecting){item.target.classList.add('icon-reveal');observer.unobserve(item.target);}}),{threshold:.12});document.querySelectorAll('main .feature,main .sectionhead,main .cta-panel').forEach(x=>observer.observe(x));}
-})();
+import {premiumIcon,taskIcon} from './premium-icons.js?v=premium1';
+const bar=document.getElementById('icon-site-load');let timer;
+const finish=()=>{clearTimeout(timer);if(bar){bar.classList.add('is-done');setTimeout(()=>{bar.hidden=true;},250);}};
+if(document.readyState==='complete')finish();else {window.addEventListener('load',finish,{once:true});timer=setTimeout(finish,3500);}window.addEventListener('pageshow',finish);
+const navIcons={home:'home',about:'help',products:'box',services:'briefcase',contact:'mail','portal-access':'shield',apply:'plus'};
+for(const a of document.querySelectorAll('.header nav a')){const key=(a.getAttribute('href')||'').split('/').pop().split('.')[0];const ic=navIcons[key]||(key==='index'?'home':null);if(ic&&!a.querySelector('svg'))a.prepend(premiumIcon(ic));}
+for(const card of document.querySelectorAll('.feature,.portals>div')){if(card.querySelector('svg'))continue;const name=card.querySelector('h3')?.textContent||card.textContent;const badge=document.createElement('span');badge.className='featureicon';badge.append(premiumIcon(taskIcon(name)));card.prepend(badge);}
+for(const badge of document.querySelectorAll('.icon-site-load-brand span'))badge.textContent='Loading iCON…';
+const art=document.querySelector('.heroart');if(art){const badge=document.createElement('div');badge.className='premium-float';badge.setAttribute('aria-hidden','true');badge.append(premiumIcon('shield'),document.createTextNode('Role-based access'));const ball=document.createElement('div');ball.className='premium-sphere';ball.setAttribute('aria-hidden','true');art.append(ball,badge);}
+const motion=matchMedia('(prefers-reduced-motion: reduce)');if(!motion.matches){document.querySelectorAll('.herocopy,.pageintro .wrap').forEach(x=>x.classList.add('icon-enter'));if(art)art.classList.add('icon-hero-art');
+ if('IntersectionObserver' in window){const observer=new IntersectionObserver(items=>items.forEach(item=>{if(!item.isIntersecting)return;const x=item.target;x.classList.add('icon-reveal');observer.unobserve(x);if(x.matches('.stripgrid strong')&&/^\d+$/.test(x.textContent)){const final=x.textContent,n=Number(final),t=performance.now();function frame(now){if(motion.matches){x.textContent=final;return;}const f=Math.min(1,(now-t)/650);x.textContent=f===1?final:String(Math.floor(n*f)).padStart(final.length,'0');if(f<1)requestAnimationFrame(frame);}requestAnimationFrame(frame);}}),{threshold:.12});document.querySelectorAll('main .feature,main .sectionhead,main .cta-panel,main .imageframe,main .portals>div,main .steps article,main .stripgrid strong').forEach(x=>observer.observe(x));}
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches){for(const node of document.querySelectorAll('.heroart,.feature')){let raf=0;node.addEventListener('pointermove',e=>{if(motion.matches)return;const b=node.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const hero=node===art;node.style.setProperty(hero?'--tx':'--card-x',(-y*8)+'deg');node.style.setProperty(hero?'--ty':'--card-y',(x*8)+'deg');});});node.addEventListener('pointerleave',()=>{cancelAnimationFrame(raf);for(const k of ['--tx','--ty','--card-x','--card-y'])node.style.removeProperty(k);});}}}
