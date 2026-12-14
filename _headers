@@ -6,6 +6,14 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
 /school-portal/*
   Cache-Control: no-store
-
-/schools/*
-  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+/track
+  X-Robots-Tag: noindex, nofollow
+/track.html
+  X-Robots-Tag: noindex, nofollow
+/school-site
+  X-Robots-Tag: noindex, follow
+/school-site.html
+  X-Robots-Tag: noindex, follow
+/404.html
+  X-Robots-Tag: noindex, nofollow

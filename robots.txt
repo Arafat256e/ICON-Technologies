@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://icontech.site/sitemap.xml
+Sitemap: https://icontech.site/school-sitemap.xml

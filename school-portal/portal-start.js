@@ -3,7 +3,7 @@
   const root = document.getElementById('root');
   const loading = document.getElementById('portal-loading');
   if (!root || !loading) return;
-  const official = 'https://icon-technologies.pages.dev';
+  const official = 'https://icontech.site';
   const host = location.hostname.toLowerCase();
   // GitHub Pages is not the commercial login host. Do not initialize authentication there.
   if (host === 'github.io' || host.endsWith('.github.io') || host === 'github.com' || host.endsWith('.github.com')) {
@@ -12,7 +12,7 @@
     loading.replaceChildren(heading, link);
     return;
   }
-  const allowedHosts = ['icon-technologies.pages.dev', ...(Array.isArray(window.ICON_BRAND?.productionHosts) ? window.ICON_BRAND.productionHosts : [])];
+  const allowedHosts = ['icontech.site', 'icon-technologies.pages.dev', ...(Array.isArray(window.ICON_BRAND?.productionHosts) ? window.ICON_BRAND.productionHosts : [])];
   const production = location.protocol === 'https:' && allowedHosts.includes(host);
   if (!production) {
     const notice = document.createElement('aside'); notice.id = 'nonproduction-notice';
@@ -30,7 +30,7 @@
     loading.replaceChildren(heading, message, retry, back);
   };
   const watchdog = setTimeout(() => show('The connection is taking longer than expected. Check your internet connection and try again.'), 15000);
-  import('./app.js?v=customer1').then(async (module) => {
+  import('./app.js?v=domain1').then(async (module) => {
     if (typeof module.start !== 'function') throw new Error('Portal startup entry point missing');
     await module.start();
   }).catch((error) => {

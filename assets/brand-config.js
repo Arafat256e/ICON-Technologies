@@ -6,5 +6,5 @@ window.ICON_BRAND = Object.freeze({
   phoneDisplay: "+256 780 491040",
   whatsapp: "256748893440",
   whatsappDisplay: "+256 748 893440",
-  productionHosts: ["icon-technologies.pages.dev"]
+  productionHosts: ["icontech.site", "icon-technologies.pages.dev"]
 });
