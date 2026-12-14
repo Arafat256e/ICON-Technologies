@@ -357,3 +357,14 @@ for (const [key,title,group,rs] of [
  ['document_generator','School document generator','Administration',['super_admin','school_admin','head_teacher']],
  ['help_center','iCON Help Center','Administration',Object.keys(roles)]
 ]) { modules[key]={title,special:true};groups.find(g=>g[0]===group)[1].unshift(key);for(const r of rs)nav[r].push(key); }
+
+// Unified routes inherit the same underlying module visibility.
+for(const [key,title,group,test] of [
+ ['student_profiles','Student profiles','People',r=>nav[r].includes('students')],
+ ['staff_profiles','Staff profiles','People',r=>nav[r].includes('teachers')||nav[r].includes('staff')],
+ ['school_profile','School profile','Administration',r=>['super_admin','school_admin'].includes(r)],
+ ['workflow_center','Guided tasks','Administration',r=>['super_admin','school_admin','head_teacher','accountant'].includes(r)],
+ ['attendance_register','Class attendance register','Academics',r=>['super_admin','school_admin','head_teacher','teacher'].includes(r)&&nav[r].includes('attendance')],
+ ['weekly_timetable','Weekly timetable','Academics',r=>nav[r].includes('timetables')],
+ ['message_center','My inbox','Communications',r=>nav[r].includes('in_app_messages')]
+]){modules[key]={title,special:true};groups.find(g=>g[0]===group)[1].unshift(key);for(const r of Object.keys(nav))if(test(r))nav[r].push(key);}

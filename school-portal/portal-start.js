@@ -30,7 +30,7 @@
     loading.replaceChildren(heading, message, retry, back);
   };
   const watchdog = setTimeout(() => show('The connection is taking longer than expected. Check your internet connection and try again.'), 15000);
-  import('./app.js?v=advanced1').then(async (module) => {
+  import('./app.js?v=unified1').then(async (module) => {
     if (typeof module.start !== 'function') throw new Error('Portal startup entry point missing');
     const status=loading.querySelector('[role="status"]');
     if(status&&loading.isConnected)status.textContent='Checking your account and preparing your workspace…';
