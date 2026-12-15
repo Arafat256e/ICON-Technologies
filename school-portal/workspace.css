@@ -54,3 +54,5 @@
 
 [data-view="school_onboarding"] .wizard-review-link{display:flex;justify-content:flex-end;margin:0 0 14px}
 [data-view="school_onboarding"] section[hidden]{display:none!important}
+/* Smart forms: scoped styles, no changes to other portal tools. */
+.smart-form{max-width:100%;margin-top:1rem}.smart-form .wizard-fields{align-items:start}.smart-subsection{border:1px solid var(--line,#dbe4ee);border-radius:12px;padding:16px;margin:12px 0}.smart-subsection summary{cursor:pointer;font-weight:700}.smart-summary{padding:12px 16px;border-radius:10px;background:rgba(67,130,190,.09);margin:12px 0}.smart-form textarea{min-height:100px;resize:vertical}.smart-form [hidden]{display:none!important}.smart-subsection h3{margin:0 0 12px}.smart-form .wizard-verify{margin:12px 0}.smart-form .wizard-verify input[type=checkbox]{width:18px;height:18px;flex:0 0 18px}.smart-form .wizard-actions{margin-top:16px}

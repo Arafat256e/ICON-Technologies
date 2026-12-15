@@ -58,6 +58,7 @@ export async function openOnboarding({db,state,el,p,panel,button,go,target,visib
  top.append(registration);
  }
 
+ if(school&&visible.includes('setup_templates'))top.append(el('div',{class:'actions'},button('Apply school templates',()=>go('setup_templates'),'secondary'),button('Smart student admission',()=>go('smart_admission'),'secondary'),button('Smart teacher registration',()=>go('smart_teacher'),'secondary'),button('Parent registration & account',()=>go('smart_parent'),'secondary')));
  target.replaceChildren(top,status);if(!school){target.append(panel(p('Register or select a school to begin.')));return;}
  const rows=checks.filter(c=>(!c.platform||platform)&&visible.includes(c.route)).map(c=>({...c}));
  const counts=await inspectSetup(db,sid,rows);if(!live())return;
