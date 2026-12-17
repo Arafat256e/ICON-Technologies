@@ -15,10 +15,11 @@
   const allowedHosts = ['icontech.site', 'icon-technologies.pages.dev', ...(Array.isArray(window.ICON_BRAND?.productionHosts) ? window.ICON_BRAND.productionHosts : [])];
   const production = location.protocol === 'https:' && allowedHosts.includes(host);
   if (!production) {
-    const notice = document.createElement('aside'); notice.id = 'nonproduction-notice';
-    notice.textContent = 'Test environment — use test accounts and fictional school records only.';
-    notice.style.cssText = 'padding:10px 16px;background:#fff4d8;color:#573900;text-align:center;font:14px system-ui';
-    root.before(notice);
+    const heading=document.createElement('h1');heading.textContent='Private test environment';
+    const message=document.createElement('p');message.textContent='Live school sign-in is disabled on preview addresses. Use the official portal, or the fictional public demo. A separate test backend must be configured before authenticated staging tests.';
+    const officialLink=document.createElement('a');officialLink.href=official+'/school-portal/';officialLink.textContent='Open official portal';
+    const demo=document.createElement('a');demo.href='../system-demo.html';demo.textContent='Open fictional demo';
+    loading.replaceChildren(heading,message,officialLink,document.createElement('br'),demo);return;
   }
 
   const show = (text) => {
@@ -30,7 +31,7 @@
     loading.replaceChildren(heading, message, retry, back);
   };
   const watchdog = setTimeout(() => show('The connection is taking longer than expected. Check your internet connection and try again.'), 15000);
-  import('./app.js?v=marketing1').then(async (module) => {
+  import('./app.js?v=production2').then(async (module) => {
     if (typeof module.start !== 'function') throw new Error('Portal startup entry point missing');
     const status=loading.querySelector('[role="status"]');
     if(status&&loading.isConnected)status.textContent='Checking your account and preparing your workspace…';

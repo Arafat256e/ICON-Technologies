@@ -2,7 +2,7 @@
 'use strict';
 const f=document.getElementById('school-apply'), msg=document.getElementById('apply-status'), vs=document.getElementById('verification-status'), retry=document.getElementById('verify-retry'), btn=f.querySelector('button[type="submit"]');
 const url='https://dktrogxdqqhutsfivpag.supabase.co/functions/v1/icon-client-apply';
-let mode='',token='',widget, busy=false, checking=false, loader, verified=false;
+let mode='',token='',widget, busy=false, checking=false, loader, verified=false;if(location.protocol!=='https:'||!['icontech.site','icon-technologies.pages.dev'].includes(location.hostname)){btn.disabled=true;retry.disabled=true;vs.textContent='Live submissions are disabled on preview addresses. Use the official website.';f.addEventListener('submit',e=>e.preventDefault());return;}
 const status=t=>{msg.textContent=t;};
 const vstatus=t=>{vs.textContent=t;};
 function sync(){btn.disabled=busy||checking||!verified;retry.disabled=busy||checking;retry.hidden=verified;}

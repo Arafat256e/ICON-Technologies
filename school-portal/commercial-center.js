@@ -1,4 +1,4 @@
-import {openMarketing} from './marketing-center.js?v=1';
+import {openMarketing} from './marketing-center.js?v=production2';
 const day=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Kampala',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day;};
 const money=x=>'UGX '+Number(x||0).toLocaleString('en-UG');
 const invoiceNo=x=>'ICON-'+x.id.toUpperCase();
